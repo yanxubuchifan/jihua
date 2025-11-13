@@ -1,0 +1,11 @@
+[Unit]
+Description=Gunicorn Daemon for Django Project
+After=network.target
+
+[Service]
+ExecStart=/usr/local/python3.9/bin/gunicorn --chdir /root/pythona pythongong.wsgi:application --bind 127.0.0.1:8000
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target
